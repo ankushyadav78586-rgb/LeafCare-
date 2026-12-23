@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251c">
+  <title>LeafPulse — Plant Health Workspace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> LeafPulse</a>
+    <span class="status"><i></i> Workspace ready</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">YOUR BOTANICAL COMPANION</p>
+      <h1>Understand your<br><em>plant's health.</em></h1>
+      <p class="intro">Capture a leaf, keep observations together, and build a clearer picture of plant health.</p>
+      <div class="actions">
+        <label class="primary" for="leafInput">＋ Choose leaf photo</label>
+        <input id="leafInput" type="file" accept="image/*" capture="environment" hidden>
+        <button id="pairBtn" class="secondary">⇄ Pair devices</button>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel preview-panel">
+        <div class="panel-heading"><div><span class="eyebrow">LEAF SCANNER</span><h2>New observation</h2></div><span class="pill">LOCAL PREVIEW</span></div>
+        <div class="preview" id="preview"><div class="leaf-icon">❧</div><p>Your leaf photo will appear here</p><small>Choose an image from your device to begin.</small></div>
+        <div class="notice" id="notice">Demo starter: image preview works. AI diagnosis and cross-device sync need backend setup.</div>
+      </div>
+      <div class="panel side-panel">
+        <span class="eyebrow">SHARED WORKSPACE</span><h2>Device pairing</h2>
+        <p class="muted">Pairing will let connected devices share scans, notes, and history after Supabase is configured.</p>
+        <div class="pair-code" id="pairCode">Not connected</div>
+        <button id="pairBtn2" class="secondary full">Set up pairing</button>
+        <hr>
+        <span class="eyebrow">OBSERVATIONS</span><h2>Recent activity</h2>
+        <div id="history" class="empty">No observations yet.</div>
+      </div>
+    </section>
+    <footer>LeafPulse · Plant information is for learning and should be verified with a qualified agronomist for commercial crops.</footer>
+  </main>
+  <dialog id="pairDialog">
+    <button class="close" id="closeDialog" aria-label="Close">×</button>
+    <span class="eyebrow">DEVICE PAIRING</span><h2>Connect your devices</h2>
+    <p class="muted">Pairing is not active in this starter yet. The next setup step is connecting a Supabase project so devices can securely share the same workspace.</p>
+    <button class="primary-btn" id="gotIt">Got it</button>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
